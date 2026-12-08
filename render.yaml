@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: unijarvis-ai
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn 'portal.app:create_app()' --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CAMPUS_TIMEZONE
+        value: Europe/Riga
+      - key: DATABASE_URL
+        sync: false
+      - key: PROFESSOR_INVITE
+        sync: false
+      - key: STUDENT_INVITE
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true

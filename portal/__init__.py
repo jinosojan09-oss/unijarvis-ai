@@ -1,0 +1,1 @@
+"""UniJarvis university portal."""

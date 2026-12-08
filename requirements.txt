@@ -1,0 +1,3 @@
+gunicorn>=23,<27
+psycopg[binary]>=3.2,<4
+OpenJarvis @ git+https://github.com/open-jarvis/OpenJarvis.git@4138ca7802fdf95ce9fd6d84d0d4784fe68c88c0

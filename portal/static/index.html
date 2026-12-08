@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniJarvis · University Portal</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><a href="/" class="brand"><span class="mark" aria-hidden="true">U</span> UniJarvis</a>
+    <div id="account" hidden><span id="identity"></span><button class="secondary" id="logout">Sign out</button></div>
+  </header>
+  <main>
+    <section id="auth" class="auth card" hidden>
+      <h1 id="auth-title">Sign in</h1>
+      <form id="auth-form">
+        <label>Email <input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <div id="registration" hidden>
+          <label>Role <select name="role"><option value="student">Student</option><option value="professor">Professor</option></select></label>
+          <label>Enrollment code <input name="invite" type="password" autocomplete="off"></label>
+        </div>
+        <button id="auth-submit">Sign in</button>
+        <button type="button" class="secondary" id="toggle-auth">Create an account</button>
+      </form>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="dashboard" hidden>
+      <section class="banner">
+        <div><p class="eyebrow">Campus portal</p><h1 id="dashboard-title"></h1></div>
+        <div class="metrics"><div><strong id="open-count"></strong>Upcoming deadlines</div><div><strong id="announcement-count"></strong>Announcements</div></div>
+      </section>
+      <nav aria-label="Dashboard sections">
+        <a href="#coursework">Coursework</a><a href="#assistant">AI assistant</a>
+        <a href="#telegram">Telegram</a><a href="#activity">Activity</a>
+      </nav>
+      <div class="columns">
+        <div>
+          <section id="editor" class="card" hidden>
+            <h2 id="editor-title">Publish a post</h2>
+            <form id="post-form">
+              <label>Post type <select name="kind"><option value="homework">Homework</option><option value="announcement">Announcement</option></select></label>
+              <label>Title <input name="title" maxlength="120" required></label>
+              <label>Details <textarea name="body" maxlength="5000" rows="4" required></textarea></label>
+              <label id="due-field">Deadline <input name="due" type="date"></label>
+              <label id="file-field">Attachment (optional, up to 2 MB) <input name="file" type="file"></label>
+              <div class="actions"><button id="publish">Publish</button><button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button></div>
+            </form>
+          </section>
+          <section id="coursework" class="card">
+            <h2>Coursework &amp; announcements</h2>
+            <label>Filter <select id="filter"><option value="all">All posts</option><option value="homework">Homework by deadline</option><option value="announcement">Announcements</option></select></label>
+            <div id="posts"></div>
+          </section>
+        </div>
+        <aside>
+          <section id="assistant" class="card">
+            <h2>AI assistant</h2>
+            <form id="assistant-form">
+              <label>Assistant <select name="agent" id="agents"></select></label>
+              <label>Message <textarea name="message" rows="4" maxlength="2500" required placeholder="What coursework is due soon?"></textarea></label>
+              <button id="ask">Ask UniJarvis</button>
+            </form>
+            <div id="answer" class="answer" aria-live="polite" hidden></div>
+            <button type="button" id="confirm" hidden>Confirm and publish</button>
+          </section>
+          <section id="telegram" class="card">
+            <h2>Telegram</h2><p id="telegram-info"></p><button class="secondary" id="link">Link Telegram</button>
+            <p id="telegram-link" hidden><code id="link-code"></code> <a id="open-bot" target="_blank" rel="noopener noreferrer" hidden>Open Telegram</a></p>
+          </section>
+          <section id="activity" class="card"><h2>Recent activity</h2><ul id="activity-list"></ul></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
