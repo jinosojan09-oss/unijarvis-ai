@@ -32,8 +32,8 @@ Set `PROFESSOR_INVITE` to an enrollment code. Set `STUDENT_INVITE` to require a 
 
 1. Create a [Neon](https://console.neon.tech/) free PostgreSQL project and copy its pooled connection string with TLS. Use a dedicated database for UniJarvis.
 2. Connect this repository to Render and deploy the [Render Blueprint](https://render.com/deploy?repo=https://github.com/jinosojan09-oss/unijarvis-ai). The Blueprint selects the Free web service in Frankfurt, enables the health check at `/healthz`, and uses PostgreSQL for durable storage.
-3. Enter `DATABASE_URL`, distinct strong `PROFESSOR_INVITE` and `STUDENT_INVITE` values (at least 16 characters), a [Groq API key](https://console.groq.com/keys), and the Telegram bot username without `@`. Share enrollment codes only with the intended cohort. Set credentials in Render's environment settings.
-4. Create a bot in Telegram using [BotFather](https://t.me/BotFather). After Render reports a healthy deployment, copy the generated `TELEGRAM_WEBHOOK_SECRET` from the service environment. Run the following in a trusted terminal. The script prompts privately for the bot token and webhook secret. Keep the bot token out of GitHub and the service logs.
+3. Enter `DATABASE_URL`, distinct strong `PROFESSOR_INVITE` and `STUDENT_INVITE` values (at least 16 characters), a [Groq API key](https://console.groq.com/keys), the Telegram bot username without `@`, and a random `TELEGRAM_WEBHOOK_SECRET` using only letters, digits, underscores, or hyphens. Share enrollment codes only with the intended cohort. Set credentials in Render's environment settings.
+4. Create a bot in Telegram using [BotFather](https://t.me/BotFather). After Render reports a healthy deployment, copy the `TELEGRAM_WEBHOOK_SECRET` from the service environment. Run the following in a trusted terminal. The script prompts privately for the bot token and webhook secret. Keep the bot token out of GitHub and the service logs.
 
    ```bash
    python -m portal.setup_telegram https://YOUR-SERVICE.onrender.com
