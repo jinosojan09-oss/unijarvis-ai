@@ -132,6 +132,19 @@ class PortalTest(unittest.TestCase):
             query("UPDATE proposals SET expires = ? WHERE id = ?", (now() - 1, draft["proposal"]))
         self.assertEqual(self.post("confirm", professor, proposal=draft["proposal"])[0], 400)
 
+    def test_automatic_routing_falls_back_to_read_only(self):
+        student = self.account("student")
+        for route in ({"answer": "No coursework yet."}, {"agent": "deadline"}, {"agent": ["calendar"]}):
+            with self.subTest(route=route):
+                self.results += [route, {"answer": "No coursework yet."}]
+                status, result, _ = self.post(
+                    "assist", student, agent="auto", message="What coursework is due soon?"
+                )
+                self.assertEqual(status, 200)
+                self.assertEqual(result, {"answer": "No coursework yet.", "proposal": None})
+        dashboard = self.request("/api/dashboard", cookie=student)[1]
+        self.assertIn("agent:faq", {item["action"] for item in dashboard["activity"]})
+
     def test_telegram_link_and_retry(self):
         professor = self.account()
         code = self.post("link", professor)[1]["code"]
@@ -158,4 +171,3 @@ class PortalTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
